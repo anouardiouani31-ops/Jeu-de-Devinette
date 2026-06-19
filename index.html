@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎖️ Jeu de Devinette</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 <span>Jeu de Devinette</span></h1>
+        <!-- Écran de démarrage -->
+        <div id="start-screen">
+            <p class="subtitle">Choisissez un niveau de difficulté</p>
+            <div class="difficulty-buttons">
+                <button class="btn btn-easy" onclick="startGame('easy')">
+                    😊 Facile<br><small>1-50 | 10 essais</small>
+                </button>
+                <button class="btn btn-medium" onclick="startGame('medium')">
+                    😐 Moyen<br><small>1-100 | 7 essais</small>
+                </button>
+                <button class="btn btn-hard" onclick="startGame('hard')">
+                    😈 Difficile<br><small>1-200 | 5 essais</small>
+                </button>
+            </div>
+            <div class="best-score-display">
+                <h3>🏆 Meilleurs Scores</h3>
+                <p>Facile: <span id="best-easy">--</span></p>
+                <p>Moyen: <span id="best-medium">--</span></p>
+                <p>Difficile: <span id="best-hard">--</span></p>
+            </div>
+        </div>
+
+        <!-- Écran de jeu -->
+        <div id="game-screen" class="hidden">
+            <div class="game-info">
+                <div class="info-box">
+                    <span>⏱️ Temps</span>
+                    <span id="timer">0s</span>
+                </div>
+                <div class="info-box">
+                    <span>💡 Essais restants</span>
+                    <span id="attempts-left">-</span>
+                </div>
+                <div class="info-box">
+                    <span>⭐ Score</span>
+                    <span id="score">0</span>
+                </div>
+            </div>
+
+            <p id="range-info" class="range-info"></p>
+
+            <div class="input-area">
+                <input type="number" id="guess-input" placeholder="Votre nombre..." />
+                <button class="btn btn-guess" onclick="checkGuess()">Deviner 🎖️</button>
+            </div>
+
+            <div id="message" class="message"></div>
+            <div id="history" class="history"></div>
+
+            <button class="btn btn-quit" onclick="quitGame()">🚪 Quitter</button>
+        </div>
+
+        <!-- Écran de fin -->
+        <div id="end-screen" class="hidden">
+            <div id="end-icon" class="end-icon"></div>
+            <h2 id="end-title"></h2>
+            <p id="end-message"></p>
+            <div class="final-stats">
+                <div class="stat-box">
+                    <span>⭐ Score Final</span>
+                    <span id="final-score">-</span>
+                </div>
+                <div class="stat-box">
+                    <span>⏱️ Temps</span>
+                    <span id="final-time">-</span>
+                </div>
+                <div class="stat-box">
+                    <span>🎖️ Essais utilisés</span>
+                    <span id="final-attempts">-</span>
+                </div>
+            </div>
+            <button class="btn btn-easy" onclick="restartGame()">🔄 Rejouer</button>
+            <button class="btn btn-quit" onclick="goHome()">🏠 Accueil</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

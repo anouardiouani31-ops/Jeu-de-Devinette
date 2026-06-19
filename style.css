@@ -1,0 +1,207 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    width: 90%;
+    max-width: 550px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+h1 span {
+    background: linear-gradient(90deg, #e94560, #f5a623);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.btn {
+    padding: 14px 24px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: bold;
+    margin: 8px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.btn-easy   { background: linear-gradient(135deg, #11998e, #38ef7d); color: white; }
+.btn-medium { background: linear-gradient(135deg, #f7971e, #ffd200); color: #333; }
+.btn-hard   { background: linear-gradient(135deg, #e94560, #c0392b); color: white; }
+.btn-guess  { background: linear-gradient(135deg, #667eea, #764ba2); color: white; }
+.btn-quit   { background: rgba(255,255,255,0.1); color: #aaa; margin-top: 20px; }
+
+.difficulty-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.best-score-display {
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.best-score-display h3 { margin-bottom: 10px; color: #f5a623; }
+.best-score-display p  { color: #ccc; margin: 5px 0; }
+
+.game-info {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.info-box {
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 10px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #aaa;
+    min-width: 90px;
+}
+
+.info-box span:last-child {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: white;
+    margin-top: 4px;
+}
+
+.range-info {
+    color: #aaa;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+input[type="number"] {
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: 2px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.05);
+    color: white;
+    font-size: 1.1rem;
+    width: 180px;
+    text-align: center;
+    outline: none;
+    transition: border 0.3s;
+}
+
+input[type="number"]:focus {
+    border-color: #667eea;
+}
+
+.message {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin: 15px 0;
+    padding: 12px;
+    border-radius: 10px;
+    min-height: 50px;
+}
+
+.message.too-high  { background: rgba(233,69,96,0.2);  color: #e94560; }
+.message.too-low   { background: rgba(56,239,125,0.2); color: #38ef7d; }
+.message.correct   { background: rgba(245,166,35,0.2); color: #f5a623; }
+
+.history {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 10px 0;
+    max-height: 100px;
+    overflow-y: auto;
+}
+
+.history-item {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.history-item.high { background: rgba(233,69,96,0.3);  color: #e94560; }
+.history-item.low  { background: rgba(56,239,125,0.3); color: #38ef7d; }
+
+.end-icon   { font-size: 5rem; margin-bottom: 10px; }
+.end-screen h2 { font-size: 2rem; margin-bottom: 10px; }
+.end-screen p  { color: #aaa; margin-bottom: 20px; }
+
+.final-stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.stat-box {
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 12px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #aaa;
+}
+
+.stat-box span:last-child {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #f5a623;
+    margin-top: 4px;
+}
+
+.hidden { display: none; }
